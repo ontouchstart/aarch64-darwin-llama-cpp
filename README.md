@@ -1,7 +1,7 @@
 # aarch64-darwin-llama-cpp
 
 ```
-nix run . -- cli -hf ggml-org/gemma-4-12B-it-GGUF:Q8_0
+nix run github:ontouchstart/aarch64-darwin-llama-cpp -- cli -hf ggml-org/gemma-4-12B-it-GGUF:Q8_0
 
 
 Loading model...  
