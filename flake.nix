@@ -16,14 +16,10 @@
       src = pkgs.fetchFromGitHub {
         owner = "ggml-org";
         repo = "llama.cpp";
-        tag = "v1.0.0";
+        tag = "v1.2.0";
         # hash = pkgs.lib.fakeHash;
-        hash = "sha256-aYziwYzK9Zj7sopAEsrANhMGs4BO0F2g0cDCGmYLxDA=";
+        hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
       };
-
-      npmRoot = "tools/ui";
-      # npmDepsHash = pkgs.lib.fakeHash;
-      npmDepsHash = "sha256-0OJIueUN5oD/V2NtVcXTiRW59u2tJIG3OxW8aJ8JDBY=";
 
       allCmakeFlags = [
         "-DGGML_METAL=ON"
@@ -42,17 +38,9 @@
         "-D__ARM_FEATURE_DOTPROD=1"
       ];
 
-      # 2. Define the npmDeps variable here so it can see the variables above
-      npmDeps = pkgs.fetchNpmDeps {
-        name = "llama-cpp-npm-deps";
-        inherit src;
-        preBuild = "pushd ${npmRoot}";
-        hash = npmDepsHash;
-      };
-
       in pkgs.stdenv.mkDerivation {
         pname = "llama-cpp";
-        version = "1.0.0";
+        version = "1.2.0";
 
         src = src;
         
@@ -61,24 +49,12 @@
           pkgs.installShellFiles
           pkgs.ninja
           pkgs.nodejs_latest
-          pkgs.npmHooks.npmConfigHook
           pkgs.pkg-config
         ];
 
         buildInputs = [
           pkgs.openssl
         ];
-
-        # Pass the variables into the derivation attributes
-        npmRoot = npmRoot;
-        npmDepsHash = npmDepsHash;
-        npmDeps = npmDeps;
-
-        preConfigure = ''
-          pushd ${npmRoot}
-          LLAMA_BUILD_NUMBER=11669 npm run build
-          popd
-        '';
 
         cmakeFlags = allCmakeFlags;
 

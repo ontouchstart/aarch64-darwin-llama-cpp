@@ -7,7 +7,7 @@ jobs:
     - uses: actions/checkout@v7
     - name: uname-a
       run: uname -a
-    - name: install nix from https://github.com/DeterminateSystems/nix-installer/releases/download/v3.24.2/nix-installer.sh
+    - name: install nix from https://github.com/DeterminateSystems/nix-installer/releases/download/v3.25.0/nix-installer.sh
       run: cat nix-installer.sh | sh -s -- install --no-confirm
     - name: nix --version
       run: nix --version
