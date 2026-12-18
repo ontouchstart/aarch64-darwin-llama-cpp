@@ -48,7 +48,6 @@
           pkgs.cmake
           pkgs.installShellFiles
           pkgs.ninja
-          pkgs.nodejs_latest
           pkgs.pkg-config
         ];
 
